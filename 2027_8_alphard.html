@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 沖繩四天三夜・8人雙 Alphard 家族大冒險</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        fun: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        'paper': '#FFF9EC',
+                        'ink': '#2D2926',
+                        'oki-blue': '#48B2E8',
+                        'oki-orange': '#FF7A45',
+                        'oki-yellow': '#FFD166',
+                        'oki-green': '#7AC74F',
+                        'oki-pink': '#FF9AA2',
+                        'oki-deep': '#1D6FA5',
+                    },
+                    boxShadow: {
+                        'crayon': '0 6px 0 #2D2926',
+                        'crayon-sm': '0 3px 0 #2D2926',
+                        'crayon-lg': '0 10px 0 #2D2926',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 手繪暖奶黃畫紙質感 */
+        body {
+            background-color: #FFF9EC;
+            background-image: 
+                radial-gradient(rgba(45, 41, 38, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(255, 209, 102, 0.12) 1.5px, transparent 0);
+            background-size: 26px 26px, 42px 42px;
+            background-position: 0 0, 13px 13px;
+            color: #2D2926;
+            overflow-x: hidden;
+        }
+
+        /* 微抖動圓潤手繪框 */
+        .hand-box {
+            border: 3.5px solid #2D2926;
+            border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px;
+            box-shadow: 0 6px 0 #2D2926;
+        }
+        .hand-box-sm {
+            border: 3px solid #2D2926;
+            border-radius: 16px 19px 15px 18px / 18px 15px 19px 16px;
+            box-shadow: 0 3px 0 #2D2926;
+        }
+
+        /* Q彈果凍按壓回饋 (Squash & Stretch) */
+        .jelly-btn {
+            border: 3px solid #2D2926;
+            box-shadow: 0 5px 0 #2D2926;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s;
+            cursor: pointer;
+        }
+        .jelly-btn:hover {
+            transform: scale(1.04) translateY(-1px);
+        }
+        .jelly-btn:active {
+            transform: scale(0.95, 0.90) translateY(4px);
+            box-shadow: 0 1px 0 #2D2926;
+        }
+
+        /* 動畫 keyframes */
+        @keyframes carBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(1deg); }
+        }
+        @keyframes puffSmoke {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+            100% { transform: translate(-24px, -10px) scale(1.3); opacity: 0; }
+        }
+        @keyframes tearOffRight {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            30% { transform: translate(18px, -12px) rotate(8deg); opacity: 1; }
+            100% { transform: translate(220px, 160px) rotate(42deg); opacity: 0; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+            70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes bubbleFloat {
+            0% { transform: translateY(0) scale(0.6); opacity: 0.95; }
+            100% { transform: translateY(-150px) scale(1.25); opacity: 0; }
+        }
+        @keyframes planeFly {
+            0% { transform: translate(-100px, 25px) rotate(-10deg) scale(0.85); }
+            50% { transform: translate(45vw, -20px) rotate(-2deg) scale(1.05); }
+            100% { transform: translate(105vw, -45px) rotate(6deg) scale(0.9); }
+        }
+        @keyframes swimSlow {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(30px) translateY(-8px); }
+        }
+
+        .animate-car { animation: carBounce 0.45s ease-in-out infinite; }
+        .animate-smoke { animation: puffSmoke 1.1s ease-out infinite; }
+        .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+        .animate-pop { animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .animate-swim { animation: swimSlow 5.5s ease-in-out infinite; }
+        .tear-away { animation: tearOffRight 0.75s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards; }
+
+        /* 隱藏捲軸 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 地圖車輛平滑移動 */
+        .map-car {
+            transition: transform 0.9s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- 彩帶粒子 Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- ==================== 1. 開場驚喜：沿虛線撕下登機證 ==================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#FFF9EC] p-4 transition-opacity duration-700">
+        <!-- 背景手繪光芒 -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-25 flex items-center justify-center">
+            <svg class="w-[140vmax] h-[140vmax] animate-[spin_50s_linear_infinite]" viewBox="0 0 200 200">
+                <g fill="#FFD166">
+                    <polygon points="100,100 88,0 112,0"/>
+                    <polygon points="100,100 165,15 182,35"/>
+                    <polygon points="100,100 200,88 200,112"/>
+                    <polygon points="100,100 182,165 165,185"/>
+                    <polygon points="100,100 112,200 88,200"/>
+                    <polygon points="100,100 35,185 18,165"/>
+                    <polygon points="100,100 0,112 0,88"/>
+                    <polygon points="100,100 18,35 35,15"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-3xl w-full text-center animate-pop">
+            <div class="inline-flex items-center gap-2 bg-oki-yellow border-3 border-ink rounded-full px-4 py-1 text-xs sm:text-sm font-black shadow-crayon-sm mb-3">
+                <span>🌺</span> 2027 家族限定・手繪繪本旅遊邀請函
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-ink tracking-tight mb-5">
+                沿著虛線撕下票根，<br class="sm:hidden">開啟 <span class="text-oki-deep">8人雙 Alphard</span> 沖繩大冒險！
+            </h1>
+
+            <!-- 厚實手繪 3D 登機證 -->
+            <div class="flex flex-col md:flex-row items-stretch justify-center max-w-2xl mx-auto">
+                <!-- 左側主票面 -->
+                <div class="flex-1 bg-white border-4 border-ink rounded-3xl md:rounded-r-none p-5 sm:p-6 shadow-crayon text-left relative">
+                    <div class="flex items-center justify-between border-b-3 border-dashed border-ink/30 pb-3 mb-4">
+                        <div>
+                            <span class="text-[11px] font-black text-oki-orange tracking-wider">FAMILY EXPRESS • FIRST CLASS</span>
+                            <h2 class="text-lg sm:text-xl font-black text-ink">TPE 台北 ✈️ OKA 沖繩</h2>
+                        </div>
+                        <span class="bg-oki-blue text-white text-xs font-black px-2.5 py-1 rounded-lg border-2 border-ink">2027</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm mb-4">
+                        <div class="bg-[#FFF9EC] p-2.5 rounded-xl border-2 border-ink">
+                            <span class="text-ink/60 font-bold block text-[11px]">去程抵達</span>
+                            <strong class="font-black text-ink">2027/02/07 (日) 15:55</strong>
+                        </div>
+                        <div class="bg-[#FFF9EC] p-2.5 rounded-xl border-2 border-ink">
+                            <span class="text-ink/60 font-bold block text-[11px]">返程起飛</span>
+                            <strong class="font-black text-ink">2027/02/10 (三) 18:10</strong>
+                        </div>
+                    </div>
+
+                    <div class="text-xs sm:text-sm bg-sky-50 p-3 rounded-xl border-2 border-ink mb-3">
+                        <strong class="text-oki-deep font-black block mb-1">👨‍👩‍👧‍👦 8 位家族成員完整名單：</strong>
+                        <span class="font-bold text-ink leading-relaxed">
+                            永明（爸）、瓊月（媽）、寧萱（大姊）、孟恩（姊夫）、允新（小寶寶）、佑庭（小妹）、睿宣（二妹）、佳良（二妹夫）
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-black text-ink bg-oki-yellow/60 px-3 py-1.5 rounded-xl border-2 border-ink">
+                        <span>🚗</span> Toyota Rent a Car・2台 Alphard（一白一黑）
+                    </div>
+                </div>
+
+                <!-- 右側可撕下票根 -->
+                <div id="ticket-stub" class="md:w-44 bg-oki-orange text-white border-4 border-t-0 md:border-t-4 md:border-l-0 border-dashed md:border-l-4 border-ink rounded-b-3xl md:rounded-bl-none md:rounded-r-3xl p-4 shadow-crayon flex flex-col items-center justify-between gap-3">
+                    <div class="text-center">
+                        <span class="text-[10px] font-black tracking-widest bg-ink text-oki-yellow px-2 py-0.5 rounded-full">TEAR HERE</span>
+                        <div class="font-fun text-2xl font-black mt-2">OKA</div>
+                        <div class="text-xs font-bold opacity-90">4天3夜出發！</div>
+                    </div>
+                    <button onclick="tearBoardingPass()" class="w-full py-3 px-2 bg-oki-yellow text-ink font-black text-xs sm:text-sm rounded-2xl jelly-btn">
+                        ✂️ 點擊沿虛線<br>撕下票根出發！
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 頂部手繪導覽列 ==================== -->
+    <header class="bg-oki-blue border-b-4 border-ink text-white sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-oki-yellow border-3 border-ink rounded-2xl flex items-center justify-center text-xl shadow-crayon-sm animate-float">
+                    🌺
+                </div>
+                <div>
+                    <div class="text-[10px] font-black bg-ink text-oki-yellow inline-block px-2 py-0.5 rounded-md">OKINAWA 2027 • 8 PAX</div>
+                    <h1 class="text-base sm:text-xl font-black drop-shadow-[0_2px_0_#2D2926]">
+                        8人雙 Alphard 家族大冒險
+                    </h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="jumpToSection('games-section')" class="px-3 py-1.5 bg-oki-orange text-white text-xs font-black rounded-xl jelly-btn">
+                    🎮 小遊戲專區
+                </button>
+                <button onclick="jumpToSection('wishlist-section')" class="px-3 py-1.5 bg-oki-green text-ink text-xs font-black rounded-xl jelly-btn">
+                    💌 許願板
+                </button>
+                <button onclick="toggleSound()" id="sound-btn" class="px-3 py-1.5 bg-white text-ink text-xs font-black rounded-xl jelly-btn">
+                    🔊 音效：開
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主要內容區 ==================== -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-10 flex-1">
+
+        <!-- 2. 【8人家族與雙 Alphard 分車圖】 -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <span class="bg-oki-yellow border-2 border-ink px-3 py-0.5 rounded-full text-xs font-black">CREW & VEHICLES</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">🚗 兩台 Q 版 Toyota Alphard 分車圖</h2>
+                </div>
+                <span class="text-xs font-bold text-ink/70 bg-white px-3 py-1 rounded-full border-2 border-ink">一白一黑・每車 4 人超寬敞！</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 白色 A 號車 -->
+                <div class="hand-box bg-white p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="bg-oki-blue text-white text-xs font-black px-2.5 py-1 rounded-full border-2 border-ink">白色 A 號車</span>
+                            <span class="text-xs font-black text-oki-orange ml-2">★ Day 2 早上 08:55 接佑庭 VIP</span>
+                        </div>
+                    </div>
+                    <!-- 手繪白色 Alphard SVG -->
+                    <div class="flex items-center gap-3 bg-sky-50 border-3 border-ink rounded-2xl p-3 mb-4 relative overflow-hidden">
+                        <span class="text-xl animate-smoke absolute left-2 bottom-3">☁️</span>
+                        <svg class="w-28 h-16 shrink-0 animate-car ml-4" viewBox="0 0 130 75">
+                            <rect x="8" y="16" width="110" height="40" rx="12" fill="#FFFFFF" stroke="#2D2926" stroke-width="4"/>
+                            <path d="M18,22 L95,22 L108,36 L15,36 Z" fill="#BCE6FF" stroke="#2D2926" stroke-width="3"/>
+                            <line x1="58" y1="22" x2="58" y2="36" stroke="#2D2926" stroke-width="3"/>
+                            <circle cx="32" cy="57" r="11" fill="#4B5563" stroke="#2D2926" stroke-width="4"/>
+                            <circle cx="32" cy="57" r="4" fill="#E5E7EB"/>
+                            <circle cx="94" cy="57" r="11" fill="#4B5563" stroke="#2D2926" stroke-width="4"/>
+                            <circle cx="94" cy="57" r="4" fill="#E5E7EB"/>
+                            <circle cx="114" cy="44" r="4" fill="#FFD166" stroke="#2D2926" stroke-width="2"/>
+                        </svg>
+                        <div class="text-xs font-bold text-ink leading-snug">
+                            空間主力＋親子貼心座駕<br>
+                            <span class="text-oki-deep">行李箱＆允新推車輕鬆放！</span>
+                        </div>
+                    </div>
+                    <!-- 白色 A 車 4 位成員 -->
+                    <div id="crew-car-a" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <!-- 黑色 B 號車 -->
+                <div class="hand-box bg-white p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="bg-ink text-oki-yellow text-xs font-black px-2.5 py-1 rounded-full border-2 border-ink">黑色 B 號車</span>
+                            <span class="text-xs font-black text-oki-green ml-2">★ 長輩＆甜蜜雙人組</span>
+                        </div>
+                    </div>
+                    <!-- 手繪黑色 Alphard SVG -->
+                    <div class="flex items-center gap-3 bg-amber-50 border-3 border-ink rounded-2xl p-3 mb-4 relative overflow-hidden">
+                        <span class="text-xl animate-smoke absolute left-2 bottom-3">☁️</span>
+                        <svg class="w-28 h-16 shrink-0 animate-car ml-4" viewBox="0 0 130 75" style="animation-delay:0.15s">
+                            <rect x="8" y="16" width="110" height="40" rx="12" fill="#333745" stroke="#2D2926" stroke-width="4"/>
+                            <path d="M18,22 L95,22 L108,36 L15,36 Z" fill="#A5D8FF" stroke="#2D2926" stroke-width="3"/>
+                            <line x1="58" y1="22" x2="58" y2="36" stroke="#2D2926" stroke-width="3"/>
+                            <circle cx="32" cy="57" r="11" fill="#1F2937" stroke="#2D2926" stroke-width="4"/>
+                            <circle cx="32" cy="57" r="4" fill="#FFD166"/>
+                            <circle cx="94" cy="57" r="11" fill="#1F2937" stroke="#2D2926" stroke-width="4"/>
+                            <circle cx="94" cy="57" r="4" fill="#FFD166"/>
+                            <circle cx="114" cy="44" r="4" fill="#FFD166" stroke="#2D2926" stroke-width="2"/>
+                        </svg>
+                        <div class="text-xs font-bold text-ink leading-snug">
+                            優雅霸氣黑 Alphard<br>
+                            <span class="text-amber-800">Day 2 睡飽直接先往北開！</span>
+                        </div>
+                    </div>
+                    <!-- 黑色 B 車 4 位成員 -->
+                    <div id="crew-car-b" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 【動態手繪沖繩全島互動地圖 + Day 1～Day 4 固定行程】 -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="bg-oki-orange text-white border-2 border-ink px-3 py-0.5 rounded-full text-xs font-black">OKINAWA INTERACTIVE MAP</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">🗺️ 點擊天數，看雙 Alphard 在沖繩奔跑！</h2>
+                </div>
+                <!-- 天數切換按鈕 -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="selectDay(1)" id="day-btn-1" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-black jelly-btn bg-oki-yellow text-ink">Day 1 (2/7)</button>
+                    <button onclick="selectDay(2)" id="day-btn-2" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold jelly-btn bg-white text-ink">Day 2 (2/8)</button>
+                    <button onclick="selectDay(3)" id="day-btn-3" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold jelly-btn bg-white text-ink">Day 3 (2/9)</button>
+                    <button onclick="selectDay(4)" id="day-btn-4" class="day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold jelly-btn bg-white text-ink">Day 4 (2/10)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- 左側：手繪 SVG 沖繩全島地圖 -->
+                <div class="lg:col-span-7 hand-box bg-[#D9F2FF] p-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="map-route-badge" class="bg-white border-2 border-ink rounded-full px-3 py-1 text-xs font-black text-oki-deep">
+                            📍 Day 1 路線：那霸機場 ➔ 好市多 ➔ The Naha Terrace
+                        </span>
+                        <span class="text-[11px] font-black text-ink/70">⚪ A車 / ⚫ B車</span>
+                    </div>
+
+                    <svg id="okinawa-svg" viewBox="0 0 420 480" class="w-full h-auto max-h-[440px] select-none">
+                        <!-- 海浪裝飾 -->
+                        <g stroke="#7FD1F5" stroke-width="3" fill="none" stroke-linecap="round">
+                            <path d="M25,90 Q35,82 45,90 T65,90"/>
+                            <path d="M310,160 Q320,152 330,160 T350,160"/>
+                            <path d="M40,340 Q50,332 60,340 T80,340"/>
+                            <path d="M300,390 Q310,382 320,390 T340,390"/>
+                        </g>
+
+                        <!-- 手繪沖繩本島輪廓 -->
+                        <path d="M285,38 C320,55 340,95 315,135 C290,170 250,165 230,150 C205,130 165,140 160,168 C156,195 205,210 218,238 C230,262 200,290 185,320 C172,348 168,385 152,415 C138,440 102,445 86,422 C74,405 90,375 104,352 C118,328 112,298 128,270 C142,245 148,220 128,195 C108,170 112,135 140,120 C170,104 205,112 225,88 C242,68 258,28 285,38 Z"
+                              fill="#7AC74F" stroke="#2D2926" stroke-width="5" stroke-linejoin="round"/>
+                        <!-- 古宇利島小點 -->
+                        <circle cx="215" cy="96" r="10" fill="#7AC74F" stroke="#2D2926" stroke-width="4"/>
+
+                        <!-- 各天動態虛線路徑 -->
+                        <path id="route-day-1" d="M98,402 L152,412 L120,368" fill="none" stroke="#FF7A45" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="route-path"/>
+                        <path id="route-day-2" d="M120,368 L175,248 L156,142 L200,155 L190,222" fill="none" stroke="#1D6FA5" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="route-path hidden"/>
+                        <path id="route-day-2-a" d="M120,368 L98,402 L175,248" fill="none" stroke="#FF7A45" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" class="route-path hidden"/>
+                        <path id="route-day-3" d="M190,222 L215,96 L166,258 L118,342 L120,368" fill="none" stroke="#FF9AA2" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="route-path hidden"/>
+                        <path id="route-day-4" d="M120,368 L112,374 L108,425 L88,412 L98,402" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="route-path hidden"/>
+
+                        <!-- 固定景點標記點 -->
+                        <g font-family="Noto Sans TC" font-weight="900" font-size="11" fill="#2D2926">
+                            <!-- 古宇利島 -->
+                            <circle cx="215" cy="96" r="6" fill="#FFD166" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="230" y="99">古宇利島</text>
+
+                            <!-- 美麗海水族館 -->
+                            <circle cx="156" cy="142" r="6" fill="#48B2E8" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="64" y="146">美麗海水族館</text>
+
+                            <!-- Orion 啤酒工廠 -->
+                            <circle cx="200" cy="155" r="6" fill="#FFD166" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="212" y="159">Orion啤酒工廠</text>
+
+                            <!-- 海麗客蘭尼 -->
+                            <circle cx="190" cy="222" r="6" fill="#FF9AA2" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="202" y="226">海麗客蘭尼</text>
+
+                            <!-- 恩納之驛 -->
+                            <circle cx="166" cy="258" r="6" fill="#FF7A45" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="178" y="262">恩納之驛</text>
+
+                            <!-- PARCO CITY -->
+                            <circle cx="118" cy="342" r="6" fill="#FF9AA2" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="20" y="346">PARCO(阿卡將)</text>
+
+                            <!-- The Naha Terrace & 泊港 -->
+                            <circle cx="120" cy="368" r="6" fill="#7AC74F" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="132" y="372">Naha Terrace / 泊港</text>
+
+                            <!-- 那霸機場 -->
+                            <circle cx="98" cy="402" r="6" fill="#FFFFFF" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="24" y="406">那霸機場</text>
+
+                            <!-- 瀨長島 -->
+                            <circle cx="88" cy="412" r="5" fill="#48B2E8" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="34" y="428">瀨長島</text>
+
+                            <!-- ASHIBINAA -->
+                            <circle cx="108" cy="425" r="5" fill="#FFD166" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="118" y="438">Outlet / iiAS</text>
+
+                            <!-- Costco -->
+                            <circle cx="152" cy="412" r="6" fill="#FF7A45" stroke="#2D2926" stroke-width="2.5"/>
+                            <text x="164" y="415">Costco 沖繩店</text>
+                        </g>
+
+                        <!-- 會移動的白色 A 號車 -->
+                        <g id="map-car-a" class="map-car" transform="translate(86, 388)">
+                            <rect x="0" y="0" width="26" height="16" rx="5" fill="#FFFFFF" stroke="#2D2926" stroke-width="2.5"/>
+                            <circle cx="7" cy="16" r="4" fill="#2D2926"/>
+                            <circle cx="19" cy="16" r="4" fill="#2D2926"/>
+                            <text x="13" y="12" font-size="9" font-weight="900" text-anchor="middle" fill="#1D6FA5">A</text>
+                        </g>
+
+                        <!-- 會移動的黑色 B 號車 -->
+                        <g id="map-car-b" class="map-car" transform="translate(108, 355)">
+                            <rect x="0" y="0" width="26" height="16" rx="5" fill="#2D2926" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="7" cy="16" r="4" fill="#FFD166" stroke="#2D2926" stroke-width="1.5"/>
+                            <circle cx="19" cy="16" r="4" fill="#FFD166" stroke="#2D2926" stroke-width="1.5"/>
+                            <text x="13" y="12" font-size="9" font-weight="900" text-anchor="middle" fill="#FFD166">B</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 右側：固定行程詳細卡片（無二選一） -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div id="day-detail-card" class="hand-box bg-white p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 【趣味 Flash 感互動小遊戲專區】 -->
+        <section id="games-section" class="space-y-5">
+            <div>
+                <span class="bg-oki-pink border-2 border-ink px-3 py-0.5 rounded-full text-xs font-black">FLASH MINI-GAMES</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">🎮 家族同樂小遊戲專區</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 遊戲 1：Day 1 好市多搬貨進 Alphard -->
+                <div class="hand-box bg-white p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-oki-orange text-white text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-ink">Day 1</span>
+                            <span id="costco-happiness" class="text-xs font-black bg-oki-yellow px-2.5 py-0.5 rounded-full border-2 border-ink">快樂值：0%</span>
+                        </div>
+                        <h3 class="text-lg font-black text-ink">🛒 好市多搬貨進 Alphard！</h3>
+                        <p class="text-xs text-ink/70 font-bold mb-3">點擊戰利品，通通塞進後車廂吧：</p>
+                        <div class="grid grid-cols-4 gap-2 mb-3">
+                            <button onclick="addCostcoItem('🍗', '烤雞')" class="p-2 bg-amber-50 rounded-xl jelly-btn text-xl">🍗<span class="block text-[10px] font-black">烤雞</span></button>
+                            <button onclick="addCostcoItem('🍓', '大草莓')" class="p-2 bg-rose-50 rounded-xl jelly-btn text-xl">🍓<span class="block text-[10px] font-black">草莓</span></button>
+                            <button onclick="addCostcoItem('💧', '礦泉水')" class="p-2 bg-sky-50 rounded-xl jelly-btn text-xl">💧<span class="block text-[10px] font-black">礦泉水</span></button>
+                            <button onclick="addCostcoItem('🍣', '壽司盒')" class="p-2 bg-orange-50 rounded-xl jelly-btn text-xl">🍣<span class="block text-[10px] font-black">壽司</span></button>
+                        </div>
+                    </div>
+                    <div id="costco-trunk" class="bg-[#FFF9EC] border-2 border-dashed border-ink rounded-xl p-3 min-h-[58px] flex flex-wrap items-center justify-center gap-1.5 text-2xl">
+                        <span class="text-xs font-bold text-ink/40">Alphard 後車廂還是空的～</span>
+                    </div>
+                </div>
+
+                <!-- 遊戲 2：Day 2 黑潮之海鯨鯊水箱 & Orion 乾杯 -->
+                <div class="hand-box bg-white p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-oki-blue text-white text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-ink">Day 2</span>
+                            <button onclick="orionCheers()" class="px-3 py-1 bg-oki-yellow text-ink text-xs font-black rounded-full jelly-btn">
+                                🍻 Orion 乾杯！
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-black text-ink">🦈 鯨鯊互動水箱 ＆ 生啤乾杯</h3>
+                        <p class="text-xs text-ink/70 font-bold mb-2">點擊水箱冒氣泡召喚小魚，點乾杯升起啤酒泡泡！</p>
+                    </div>
+                    <div id="whale-tank" onclick="spawnTankBubbles()" class="h-32 bg-gradient-to-b from-[#48B2E8] to-[#1D6FA5] border-3 border-ink rounded-2xl relative overflow-hidden cursor-pointer flex items-center justify-center">
+                        <div class="animate-swim text-5xl drop-shadow">🦈</div>
+                        <div class="absolute bottom-2 right-3 text-xl animate-float">🐠 🐟</div>
+                        <div id="tank-fx" class="absolute inset-0 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- 遊戲 3：Day 3 PARCO CITY 阿卡將・幫小允新搶購寶寶好物（限時15秒） -->
+                <div class="hand-box bg-white p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="bg-oki-pink text-ink text-xs font-black px-2.5 py-0.5 rounded-full border-2 border-ink">Day 3 限時15秒</span>
+                        <span id="akachan-status" class="text-xs font-black bg-oki-yellow px-2.5 py-0.5 rounded-full border-2 border-ink">愛心：0 ｜ 15s</span>
+                    </div>
+                    <h3 class="text-lg font-black text-ink">🍼 阿卡將・幫小允新搶購好物！</h3>
+                    <p class="text-xs text-ink/70 font-bold mb-2">快點點擊奶嘴/尿布/玩具（避開🧦臭襪子與🪨石頭）！</p>
+                    <div id="akachan-arena" class="h-36 bg-rose-50 border-3 border-ink rounded-2xl relative overflow-hidden flex items-center justify-center">
+                        <button onclick="startAkachanGame()" id="akachan-start-btn" class="px-5 py-2.5 bg-oki-orange text-white font-black text-sm rounded-2xl jelly-btn">
+                            ▶️ 開始幫允新搶購！
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 遊戲 4：晚餐彩蛋「板前壽司 Omakase」 -->
+                <div class="hand-box bg-white p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-ink text-oki-yellow text-xs font-black px-2.5 py-0.5 rounded-full">晚餐彩蛋</span>
+                            <span class="text-xs font-bold text-oki-orange">板前師傅現捏！</span>
+                        </div>
+                        <h3 class="text-lg font-black text-ink">🍣 板前壽司 Omakase 點餐</h3>
+                        <div class="grid grid-cols-4 gap-2 my-3">
+                            <button onclick="serveSushi('黑鮪魚大腹', '🐟 入口即化，永明爸爸直接給滿分！')" class="p-2 bg-rose-50 rounded-xl jelly-btn text-xl">🐟<span class="block text-[10px] font-black">黑鮪魚</span></button>
+                            <button onclick="serveSushi('北海道海膽', '✨ 濃郁鮮甜！大姊跟妹妹眼睛都亮了！')" class="p-2 bg-amber-50 rounded-xl jelly-btn text-xl">🟠<span class="block text-[10px] font-black">海膽</span></button>
+                            <button onclick="serveSushi('脆甜甜蝦', '🦐 鮮嫩彈牙，師傅說這尾剛游上岸！')" class="p-2 bg-orange-50 rounded-xl jelly-btn text-xl">🦐<span class="block text-[10px] font-black">甜蝦</span></button>
+                            <button onclick="serveSushi('厚燒玉子燒', '🍳 甜甜鬆軟，小允新看得口水直流～')" class="p-2 bg-yellow-50 rounded-xl jelly-btn text-xl">🟨<span class="block text-[10px] font-black">玉子燒</span></button>
+                        </div>
+                    </div>
+                    <div id="sushi-comment" class="bg-ink text-oki-yellow rounded-xl px-3.5 py-2.5 text-xs font-bold text-center">
+                        👨‍🍳 師傅：「歡迎入座！請點擊木盤上的壽司～」
+                    </div>
+                </div>
+            </div>
+
+            <!-- 遊戲 5：Day 4 瀨長島飛機起降舞台 -->
+            <div class="hand-box bg-gradient-to-b from-oki-blue to-sky-200 p-5 relative overflow-hidden h-36 flex flex-col justify-between cursor-pointer" onclick="launchIslandPlane()">
+                <div class="relative z-10 flex items-center justify-between">
+                    <span class="bg-white border-2 border-ink rounded-full px-3 py-1 text-xs font-black text-ink">
+                        ✈️ Day 4 瀨長島：點擊天空讓小飛機起飛！
+                    </span>
+                    <span class="bg-oki-yellow border-2 border-ink rounded-full px-3 py-1 text-xs font-black">18:10 平安返台</span>
+                </div>
+                <div id="island-plane" class="absolute top-12 left-[-80px] text-4xl sm:text-5xl pointer-events-none">✈️</div>
+                <div class="relative z-10 flex justify-around text-xs font-black">
+                    <span class="bg-white border-2 border-ink px-3 py-1 rounded-t-xl">☕ 白色海景露台</span>
+                    <span class="bg-white border-2 border-ink px-3 py-1 rounded-t-xl">📸 8人全家大合照</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 【結尾：出發倒數計時 & 8 人專屬家族許願板】 -->
+        <section id="wishlist-section" class="space-y-5">
+            <!-- 即時倒數計時器 -->
+            <div class="hand-box bg-oki-yellow p-5 sm:p-6 text-center">
+                <span class="bg-ink text-oki-yellow text-xs font-black px-3 py-1 rounded-full">COUNTDOWN TO 2027/02/07</span>
+                <h2 class="text-xl sm:text-2xl font-black text-ink mt-2">距離沖繩家族大冒險出發還有：</h2>
+                <div id="countdown-display" class="font-fun text-3xl sm:text-5xl font-black text-oki-deep mt-2 drop-shadow-[0_2px_0_#FFFFFF]">
+                    計算中...
+                </div>
+            </div>
+
+            <!-- 8 位成員專屬許願板 -->
+            <div class="hand-box bg-white p-5 sm:p-6">
+                <h3 class="text-xl font-black text-ink mb-2">💌 8 位家族成員專屬許願板</h3>
+                <p class="text-xs sm:text-sm text-ink/70 font-bold mb-4">先點選你的專屬頭像名字，再寫下旅行期待或許願（會自動儲存喔）：</p>
+
+                <!-- 8 人選擇按鈕 -->
+                <div id="wish-member-picker" class="flex flex-wrap gap-2 mb-4"></div>
+
+                <form onsubmit="submitWish(event)" class="flex flex-col sm:flex-row gap-2 mb-5">
+                    <input type="text" id="wish-input" placeholder="寫下想吃的美食或想買的伴手禮..." class="flex-1 bg-[#FFF9EC] border-3 border-ink rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none">
+                    <button type="submit" class="px-6 py-2.5 bg-oki-green text-ink font-black text-sm rounded-xl jelly-btn">
+                        貼上許願卡 ✨
+                    </button>
+                </form>
+
+                <div id="wish-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 角落隱藏彩蛋：手繪風獅爺 (Shisa) -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
+        <div id="shisa-bubble" class="hidden max-w-[240px] bg-white border-3 border-ink rounded-2xl p-3 mb-2 shadow-crayon text-xs font-bold text-ink relative animate-pop">
+            <button onclick="document.getElementById('shisa-bubble').classList.add('hidden')" class="absolute -top-2 -right-2 w-6 h-6 bg-oki-orange text-white rounded-full border-2 border-ink text-xs font-black">✕</button>
+            <p id="shisa-text"></p>
+        </div>
+        <button onclick="clickShisa()" title="點我看風獅爺祝福！" class="w-14 h-14 bg-oki-orange border-4 border-ink rounded-full shadow-crayon flex items-center justify-center text-3xl jelly-btn animate-float">
+            🦁
+        </button>
+    </div>
+
+    <footer class="bg-ink text-white border-t-4 border-ink py-5 text-center text-xs sm:text-sm font-bold mt-8">
+        🌺 2027 沖繩四天三夜・8人雙 Alphard 家族大冒險 ｜ 祝永明爸、瓊月媽與全家人旅途平安快樂！
+    </footer>
+
+    <script>
+        // ==================== 1. Web Audio API 可愛音效 ====================
+        let audioCtx = null;
+        let soundOn = true;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').textContent = soundOn ? '🔊 音效：開' : '🔇 音效：關';
+            if (soundOn) playNote(659, 'triangle', 0.1);
+        }
+
+        function playNote(freq, type = 'triangle', dur = 0.12, vol = 0.12) {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
+        }
+
+        function playTearSound() {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                const bufferSize = audioCtx.sampleRate * 0.25;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800;
+                noise.connect(filter);
+                filter.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function playEngineAndFanfare() {
+            playNote(180, 'sawtooth', 0.22, 0.08);
+            setTimeout(() => playNote(523, 'square', 0.14), 180);
+            setTimeout(() => playNote(659, 'square', 0.14), 280);
+            setTimeout(() => playNote(784, 'square', 0.24), 380);
+        }
+
+        function jumpToSection(id) {
+            playNote(587, 'triangle', 0.09);
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== 2. 彩帶粒子效果 ====================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function burstConfetti(x, y, count = 32) {
+            const colors = ['#FF7A45', '#FFD166', '#48B2E8', '#7AC74F', '#FF9AA2'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.5 + Math.random() * 5.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    color: colors[i % colors.length],
+                    size: 5 + Math.random() * 5,
+                    life: 1
+                });
+            }
+        }
+
+        function loopConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.14;
+                p.life -= 0.02;
+                if (p.life <= 0) { particles.splice(i, 1); continue; }
+                cCtx.globalAlpha = p.life;
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+            }
+            cCtx.globalAlpha = 1;
+            requestAnimationFrame(loopConfetti);
+        }
+        loopConfetti();
+
+        // ==================== 3. 開場撕票登機證 ====================
+        function tearBoardingPass() {
+            playTearSound();
+            const stub = document.getElementById('ticket-stub');
+            stub.classList.add('tear-away');
+            burstConfetti(window.innerWidth * 0.6, window.innerHeight * 0.5, 45);
+            setTimeout(() => {
+                playEngineAndFanfare();
+                const overlay = document.getElementById('intro-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.classList.add('hidden'), 650);
+            }, 550);
+        }
+
+        // ==================== 4. 8位家族成員資料與原創簡筆頭像 ====================
+        const familyMembers = [
+            { id: 'mengen', name: '孟恩', role: '姊夫', car: 'A', bg: '#E0F2FE', icon: '🕶️', hair: '#2D2926' },
+            { id: 'ningxuan', name: '寧萱', role: '大姊', car: 'A', bg: '#FFE4E6', icon: '🎀', hair: '#4A3728' },
+            { id: 'yunxin', name: '允新', role: '小寶寶', car: 'A', bg: '#FEF3C7', icon: '🍼', hair: '#2D2926' },
+            { id: 'youting', name: '佑庭', role: '小妹(接機VIP)', car: 'A', bg: '#DCFCE7', icon: '🧋', hair: '#3B2F2F' },
+            { id: 'yongming', name: '永明', role: '爸爸', car: 'B', bg: '#E0E7FF', icon: '😎', hair: '#4B5563' },
+            { id: 'qiongyue', name: '瓊月', role: '媽媽', car: 'B', bg: '#FCE7F3', icon: '👒', hair: '#3F2E3E' },
+            { id: 'ruixuan', name: '睿宣', role: '二妹', car: 'B', bg: '#FFEDD5', icon: '🥤', hair: '#4A3728' },
+            { id: 'jialiang', name: '佳良', role: '二妹夫', car: 'B', bg: '#CCFBF1', icon: '📷', hair: '#2D2926' }
+        ];
+
+        function avatarSVG(member) {
+            return `
+            <div class="w-12 h-12 rounded-full border-3 border-ink flex items-center justify-center relative mx-auto" style="background:${member.bg}">
+                <div class="w-7 h-7 rounded-full bg-[#FFE2C6] border-2 border-ink flex items-center justify-center gap-1.5 relative">
+                    <span class="w-1.5 h-1.5 bg-ink rounded-full"></span>
+                    <span class="w-1.5 h-1.5 bg-ink rounded-full"></span>
+                </div>
+                <span class="absolute -bottom-1 -right-1 text-sm">${member.icon}</span>
+            </div>`;
+        }
+
+        function renderCrews() {
+            const carA = document.getElementById('crew-car-a');
+            const carB = document.getElementById('crew-car-b');
+            const cardHtml = (m) => `
+                <div class="bg-[#FFF9EC] border-2 border-ink rounded-2xl p-2 text-center">
+                    ${avatarSVG(m)}
+                    <div class="font-black text-xs text-ink mt-1.5">${m.name}</div>
+                    <div class="text-[10px] font-bold text-ink/60">${m.role}</div>
+                </div>`;
+            carA.innerHTML = familyMembers.filter(m => m.car === 'A').map(cardHtml).join('');
+            carB.innerHTML = familyMembers.filter(m => m.car === 'B').map(cardHtml).join('');
+        }
+
+        // ==================== 5. 動態沖繩地圖與固定行程切換 ====================
+        const dayData = {
+            1: {
+                badge: '📍 Day 1 (2/7 日)：那霸機場 ➔ 好市多 ➔ The Naha Terrace',
+                title: 'Day 1｜抵達沖繩・好市多搬貨・板前壽司',
+                color: 'bg-oki-orange text-white',
+                carA: [140, 398],
+                carB: [108, 355],
+                steps: [
+                    '15:55 抵達那霸機場，前往 Toyota Rent a Car 取一白一黑兩台 Alphard！',
+                    '傍晚直奔 Costco 好市多沖繩店，大採買烤雞、大草莓、礦泉水與壽司。',
+                    '入住那霸質感飯店 The Naha Terrace（晚上可分批去吃板前壽司！）。'
+                ]
+            },
+            2: {
+                badge: '📍 Day 2 (2/8 一)：A車接佑庭＋B車北上會合 ➔ 水族館 ➔ 啤酒工廠 ➔ 海麗客蘭尼',
+                title: 'Day 2｜分車接機彩蛋・黑潮之海・頂級海麗客蘭尼',
+                color: 'bg-oki-blue text-white',
+                carA: [86, 388], // 動畫會先去接佑庭再北上會合
+                carB: [178, 208],
+                isDay2Special: true,
+                steps: [
+                    '08:55 白色 A 車開回那霸機場接佑庭（小妹），黑色 B 車睡飽直接北上，兩車中途會合！',
+                    '上午～中午：沖繩美麗海水族館，帶小允新看大鯨鯊。',
+                    '下午：Orion 啤酒名護工廠參觀＋現喝生啤酒！',
+                    '晚上：入住沖繩頂級度假村「海麗客蘭尼沖繩 Halekulani Okinawa」。'
+                ]
+            },
+            3: {
+                badge: '📍 Day 3 (2/9 二)：古宇利島 ➔ 恩納之驛 ➔ PARCO(阿卡將) ➔ The Naha Terrace',
+                title: 'Day 3｜古宇利蝦蝦飯・恩納之驛・阿卡將大採購',
+                color: 'bg-oki-pink text-ink',
+                carA: [200, 86],
+                carB: [104, 330],
+                steps: [
+                    '上午：古宇利島跨海大橋看漸層海景＋必吃蝦蝦飯。',
+                    '中午：恩納之驛農產美食市集，有遮蔽不吹風、一起分食沖繩小吃。',
+                    '下午：PARCO CITY 2F 阿卡將本舖（幫小允新大採購＋親友逛街吃海景晚餐）。',
+                    '晚上：回到 The Naha Terrace 住宿休息。'
+                ]
+            },
+            4: {
+                badge: '📍 Day 4 (2/10 三)：泊港漁市場 ➔ Outlet / iiAS ➔ 瀨長島 ➔ 18:10 返台',
+                title: 'Day 4｜海鮮早午餐・最後補貨・瀨長島看飛機',
+                color: 'bg-oki-yellow text-ink',
+                carA: [98, 412],
+                carB: [76, 398],
+                steps: [
+                    '早上：泊港漁市場吃新鮮生魚片與海鮮早午餐。',
+                    '上午～下午：ASHIBINAA Outlet 與隔壁 iiAS 沖繩豐崎最後補貨。',
+                    '下午：瀨長島白色露台看飛機起降、拍 8 人全家大合照。',
+                    '16:00 前兩台 Alphard 滿油還車，18:10 平安搭機返台！'
+                ]
+            }
+        };
+
+        function selectDay(day) {
+            playNote(523 + day * 55, 'triangle', 0.12);
+            const info = dayData[day];
+
+            // 按鈕樣式
+            document.querySelectorAll('.day-tab').forEach((btn, idx) => {
+                if (idx + 1 === day) {
+                    btn.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-black jelly-btn bg-oki-yellow text-ink';
+                } else {
+                    btn.className = 'day-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold jelly-btn bg-white text-ink';
+                }
+            });
+
+            // 路徑顯示
+            document.querySelectorAll('.route-path').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`route-day-${day}`).classList.remove('hidden');
+            if (day === 2) document.getElementById('route-day-2-a').classList.remove('hidden');
+
+            document.getElementById('map-route-badge').textContent = info.badge;
+
+            // 移動兩台小車車
+            const carA = document.getElementById('map-car-a');
+            const carB = document.getElementById('map-car-b');
+
+            if (info.isDay2Special) {
+                carA.setAttribute('transform', 'translate(86, 388)');
+                carB.setAttribute('transform', 'translate(160, 232)');
+                setTimeout(() => {
+                    carA.setAttribute('transform', 'translate(148, 130)');
+                    carB.setAttribute('transform', 'translate(182, 146)');
+                }, 950);
+            } else {
+                carA.setAttribute('transform', `translate(${info.carA[0]}, ${info.carA[1]})`);
+                carB.setAttribute('transform', `translate(${info.carB[0]}, ${info.carB[1]})`);
+            }
+
+            // 更新右側行程卡片
+            document.getElementById('day-detail-card').innerHTML = `
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-black border-2 border-ink ${info.color} mb-2">FIXED ITINERARY</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-ink mb-4">${info.title}</h3>
+                    <ul class="space-y-3">
+                        ${info.steps.map((s, i) => `
+                            <li class="flex items-start gap-2.5 bg-[#FFF9EC] p-3 rounded-2xl border-2 border-ink text-xs sm:text-sm font-bold text-ink leading-relaxed">
+                                <span class="w-6 h-6 shrink-0 rounded-full bg-oki-yellow border-2 border-ink flex items-center justify-center text-xs font-black">${i + 1}</span>
+                                <span>${s}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t-2 border-dashed border-ink/20 text-xs font-black text-oki-deep text-center">
+                    ${day === 2 ? '✨ 特別動畫：A車先回機場接佑庭，再衝往北部與 B 車會合！' : '🚗 兩台 Toyota Alphard 整隊出發！'}
+                </div>
+            `;
+        }
+
+        // ==================== 6. 小遊戲邏輯 ====================
+        // 遊戲 1：好市多搬貨
+        let costcoScore = 0;
+        let trunkItems = [];
+        function addCostcoItem(emoji, name) {
+            playNote(784, 'square', 0.08);
+            costcoScore = Math.min(100, costcoScore + 20);
+            trunkItems.push(emoji);
+            if (trunkItems.length > 10) trunkItems.shift();
+            document.getElementById('costco-happiness').textContent = `快樂值：${costcoScore}%`;
+            document.getElementById('costco-trunk').innerHTML = trunkItems.map(e => `<span class="animate-pop inline-block">${e}</span>`).join('');
+            if (costcoScore === 100) burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.6, 20);
+        }
+
+        // 遊戲 2：鯨鯊水箱 & Orion 乾杯
+        function spawnTankBubbles() {
+            playNote(920, 'sine', 0.1);
+            const fx = document.getElementById('tank-fx');
+            for (let i = 0; i < 6; i++) {
+                const el = document.createElement('span');
+                el.textContent = '🫧';
+                el.style.cssText = `position:absolute; left:${15+Math.random()*70}%; bottom:5px; font-size:${14+Math.random()*12}px; animation:bubbleFloat 1.2s ease-out forwards;`;
+                fx.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+        function orionCheers() {
+            playNote(523, 'square', 0.08);
+            setTimeout(() => playNote(1046, 'square', 0.18), 80);
+            const fx = document.getElementById('tank-fx');
+            for (let i = 0; i < 8; i++) {
+                const el = document.createElement('span');
+                el.textContent = '🍺';
+                el.style.cssText = `position:absolute; left:${10+Math.random()*80}%; bottom:5px; font-size:20px; animation:bubbleFloat 1.3s ease-out forwards;`;
+                fx.appendChild(el);
+                setTimeout(() => el.remove(), 1300);
+            }
+            burstConfetti(window.innerWidth * 0.75, window.innerHeight * 0.6, 18);
+        }
+
+        // 遊戲 3：阿卡將限時15秒幫小允新搶購
+        let akaScore = 0;
+        let akaTimer = 15;
+        let akaInterval = null;
+        let akaSpawnInterval = null;
+
+        function startAkachanGame() {
+            if (akaInterval) clearInterval(akaInterval);
+            if (akaSpawnInterval) clearInterval(akaSpawnInterval);
+            akaScore = 0;
+            akaTimer = 15;
+            const arena = document.getElementById('akachan-arena');
+            arena.innerHTML = '';
+            document.getElementById('akachan-status').textContent = `愛心：0 ｜ 15s`;
+
+            akaInterval = setInterval(() => {
+                akaTimer--;
+                document.getElementById('akachan-status').textContent = `愛心：${akaScore} ｜ ${akaTimer}s`;
+                if (akaTimer <= 0) {
+                    clearInterval(akaInterval);
+                    clearInterval(akaSpawnInterval);
+                    arena.innerHTML = `
+                        <div class="text-center p-2 animate-pop">
+                            <div class="text-sm font-black text-ink mb-2">🎉 時間到！幫小允新集到 ${akaScore} 顆愛心！</div>
+                            <button onclick="startAkachanGame()" class="px-4 py-2 bg-oki-orange text-white font-black text-xs rounded-xl jelly-btn">再玩一次</button>
+                        </div>`;
+                    burstConfetti(window.innerWidth * 0.3, window.innerHeight * 0.75, 25);
+                }
+            }, 1000);
+
+            akaSpawnInterval = setInterval(() => {
+                const goods = [
+                    { e: '🍼', ok: true },
+                    { e: '🧷', ok: true },
+                    { e: '🧸', ok: true },
+                    { e: '🧦', ok: false },
+                    { e: '🪨', ok: false }
+                ];
+                const pick = goods[Math.floor(Math.random() * goods.length)];
+                const btn = document.createElement('button');
+                btn.textContent = pick.e;
+                btn.className = 'absolute text-3xl animate-pop cursor-pointer select-none';
+                btn.style.left = `${8 + Math.random() * 78}%`;
+                btn.style.top = `${10 + Math.random() * 62}%`;
+                btn.onclick = () => {
+                    if (pick.ok) {
+                        akaScore++;
+                        playNote(880, 'triangle', 0.08);
+                    } else {
+                        akaScore = Math.max(0, akaScore - 1);
+                        playNote(220, 'sawtooth', 0.12);
+                    }
+                    document.getElementById('akachan-status').textContent = `愛心：${akaScore} ｜ ${akaTimer}s`;
+                    btn.remove();
+                };
+                arena.appendChild(btn);
+                setTimeout(() => btn.remove(), 1400);
+            }, 650);
+        }
+
+        // 遊戲 4：板前壽司
+        function serveSushi(name, msg) {
+            playNote(659, 'sine', 0.12);
+            document.getElementById('sushi-comment').textContent = `👨‍🍳 師傅上菜【${name}】：${msg}`;
+        }
+
+        // 遊戲 5：瀨長島飛機
+        function launchIslandPlane() {
+            playNote(587, 'sine', 0.15);
+            const plane = document.getElementById('island-plane');
+            plane.style.animation = 'none';
+            void plane.offsetWidth;
+            plane.style.animation = 'planeFly 3.2s linear forwards';
+        }
+
+        // 角落風獅爺彩蛋
+        const shisaMsgs = [
+            '🦁 祝福永明爸跟瓊月媽在沖繩玩得開心又輕鬆！',
+            '🦁 兩台 Alphard 一路順風，平安滿滿！',
+            '🦁 小允新要乖乖睡午覺，水族館的大鯨鯊在等你喔！',
+            '🦁 佑庭 2/8 早上 08:55 準時等白色 A 車來接駕～'
+        ];
+        let shisaIdx = 0;
+        function clickShisa() {
+            playNote(784, 'triangle', 0.12);
+            document.getElementById('shisa-text').textContent = shisaMsgs[shisaIdx % shisaMsgs.length];
+            shisaIdx++;
+            document.getElementById('shisa-bubble').classList.remove('hidden');
+            burstConfetti(window.innerWidth - 60, window.innerHeight - 90, 15);
+        }
+
+        // ==================== 7. 倒數計時器 & 8人專屬許願板 ====================
+        function updateCountdown() {
+            const target = new Date('2027-02-07T00:00:00+08:00').getTime();
+            const now = Date.now();
+            const diff = target - now;
+            const el = document.getElementById('countdown-display');
+            if (diff <= 0) {
+                el.textContent = '🎉 已經出發玩沖繩囉！';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            el.textContent = `${days} 天 ${hrs} 小時`;
+        }
+
+        let selectedWishMember = '允新';
+        const WISH_STORAGE_KEY = 'oki_2027_8pax_wishes';
+        let wishes = [
+            { name: '允新', text: '我要去水族館看大魚！' },
+            { name: '佑庭', text: '期待坐白色 A 車去古宇利島吃蝦蝦飯！' },
+            { name: '寧萱', text: '阿卡將本舖請準備好，我要幫允新大採購！' }
+        ];
+
+        function loadWishes() {
+            try {
+                const raw = localStorage.getItem(WISH_STORAGE_KEY);
+                if (raw) wishes = JSON.parse(raw);
+            } catch (e) {}
+            renderWishPicker();
+            renderWishes();
+        }
+
+        function renderWishPicker() {
+            document.getElementById('wish-member-picker').innerHTML = familyMembers.map(m => `
+                <button type="button" onclick="selectedWishMember='${m.name}'; playNote(587,'triangle',0.07); renderWishPicker();"
+                    class="px-3 py-1.5 rounded-full text-xs font-black jelly-btn ${selectedWishMember === m.name ? 'bg-oki-yellow text-ink' : 'bg-white text-ink/70'}">
+                    ${m.icon} ${m.name}
+                </button>
+            `).join('');
+        }
+
+        function submitWish(e) {
+            e.preventDefault();
+            const input = document.getElementById('wish-input');
+            const text = input.value.trim();
+            if (!text) return;
+            playNote(784, 'square', 0.12);
+            wishes.unshift({ name: selectedWishMember, text });
+            input.value = '';
+            try { localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes)); } catch (e) {}
+            renderWishes();
+            burstConfetti(window.innerWidth / 2, window.innerHeight * 0.7, 20);
+        }
+
+        function renderWishes() {
+            const bgs = ['bg-sky-50', 'bg-amber-50', 'bg-rose-50', 'bg-emerald-50'];
+            document.getElementById('wish-cards-grid').innerHTML = wishes.map((w, i) => `
+                <div class="${bgs[i % bgs.length]} border-3 border-ink rounded-2xl p-3.5 shadow-crayon-sm animate-pop">
+                    <span class="inline-block bg-white border-2 border-ink text-xs font-black px-2.5 py-0.5 rounded-full mb-1.5">${w.name}：</span>
+                    <p class="text-xs sm:text-sm font-bold text-ink">${w.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 初始化 ====================
+        window.onload = function () {
+            renderCrews();
+            selectDay(1);
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+            loadWishes();
+        };
+    </script>
+</body>
+</html>
